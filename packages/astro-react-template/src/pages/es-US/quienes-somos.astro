@@ -1,0 +1,8 @@
+---
+import { AboutPage } from "@/components/AboutPage";
+import PageShell from "@/src/components/PageShell.astro";
+---
+
+<PageShell locale="es-US" page="about" pathname={Astro.url.pathname}>
+  <AboutPage locale="es-US" />
+</PageShell>

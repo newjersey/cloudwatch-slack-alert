@@ -1,0 +1,26 @@
+---
+import type { Locale } from "@/i18n/locales";
+
+export interface Props {
+  readonly locale: Locale;
+  readonly title: string;
+}
+
+const { locale, title } = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width" name="viewport" />
+    <title>{title}</title>
+    <link href="/assets/grove/dist/img/favicons/favicon.ico" rel="icon" sizes="any" />
+    <script is:inline src="/assets/grove/dist/js/uswds-init.min.js"></script>
+    <link href="/assets/grove/dist/css/styles.css" rel="stylesheet" />
+  </head>
+  <body class="display-flex flex-column minh-viewport">
+    <slot />
+    <script defer is:inline src="/assets/grove/dist/js/uswds.min.js"></script>
+  </body>
+</html>

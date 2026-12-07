@@ -1,0 +1,49 @@
+# Documentation for all configuration options:
+# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directories:
+      - "/"
+      - "/packages/*"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    versioning-strategy: "increase"
+    groups:
+      # One pull request per dependency across every workspace package.
+      workspace-dependencies:
+        group-by: dependency-name
+        patterns:
+          - "*"
+    ignore:
+      # @types/node tracks the Node.js major in .nvmrc and the Dockerfiles.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # `astro check` does not run on TypeScript 7, so the Astro packages stay on 6.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: "uv"
+    directory: "/packages/fastapi-template"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+  - package-ecosystem: "docker"
+    directories:
+      - "/packages/*"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    ignore:
+      # Node.js and Python versions also live in .nvmrc, pyproject.toml, and the workflows,
+      # so a new major or minor is a deliberate change.
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5

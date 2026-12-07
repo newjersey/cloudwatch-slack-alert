@@ -1,0 +1,105 @@
+---
+import { MESSAGE_CATALOG } from "@/content/catalog";
+import type { Locale } from "@/i18n/locales";
+
+export interface Props {
+  readonly locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { banner } = MESSAGE_CATALOG[locale].common;
+const images = "/assets/grove/dist/img";
+const lockIcon = `<span class="icon-lock"><svg xmlns="http://www.w3.org/2000/svg" width="52" height="64" viewBox="0 0 52 64" class="usa-banner__lock-image" role="img" aria-labelledby="banner-lock-description" focusable="false"><title id="banner-lock-title">${banner.lockTitle}</title><desc id="banner-lock-description">${banner.lockDescription}</desc><path fill="#000000" fill-rule="evenodd" d="M26 0c10.493 0 19 8.507 19 19v9h3a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4h3v-9C7 8.507 15.507 0 26 0zm0 8c-5.979 0-10.843 4.77-10.996 10.712L15 19v9h22v-9c0-6.075-4.925-11-11-11z" /></svg></span>`;
+const https = banner.https.replace("<lockIcon></lockIcon>", lockIcon);
+---
+
+<section aria-label={banner.label}>
+  <div class="usa-banner">
+    <div class="usa-accordion">
+      <header class="usa-banner__header">
+        <div class="usa-banner__inner">
+          <div class="grid-col-fill tablet:grid-col-auto" aria-hidden="true">
+            <p class="usa-banner__header-text">{banner.headerText}</p>
+            <p class="usa-banner__header-action">{banner.headerAction}</p>
+          </div>
+          <button
+            aria-controls="gov-banner"
+            aria-expanded="false"
+            class="usa-accordion__button usa-banner__button tablet:margin-x-1"
+            type="button"
+          >
+            <span class="usa-banner__button-text">{banner.headerAction}</span>
+          </button>
+        </div>
+      </header>
+      <div class="usa-banner__content usa-accordion__content" hidden id="gov-banner">
+        <div class="grid-row grid-gap-lg">
+          <div class="usa-banner__guidance tablet:grid-col-6">
+            <img
+              alt=""
+              aria-hidden="true"
+              class="usa-banner__icon usa-media-block__img"
+              role="img"
+              src={`${images}/icon-dot-gov.svg`}
+            />
+            <div class="usa-media-block__body">
+              <p>
+                <strong>{banner.dotGovHeading}</strong><br />
+                <Fragment set:html={banner.dotGov} />
+              </p>
+            </div>
+          </div>
+          <div class="usa-banner__guidance tablet:grid-col-6">
+            <img
+              alt=""
+              aria-hidden="true"
+              class="usa-banner__icon usa-media-block__img"
+              role="img"
+              src={`${images}/icon-https.svg`}
+            />
+            <div class="usa-media-block__body">
+              <p>
+                <strong>{banner.httpsHeading}</strong><br />
+                <Fragment set:html={https} />
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="nj-banner">
+    <div class="nj-banner__header">
+      <div class="grid-container maxw-full">
+        <div class="nj-banner__inner">
+          <div class="grid-col-auto">
+            <img alt={banner.sealAlt} class="nj-banner__header-seal" src={`${images}/nj_state_seal.svg`} height="30" width="30" />
+          </div>
+          <div class="grid-col-fill">
+            <a href="https://nj.gov" rel="noopener">{banner.siteLink}</a>
+          </div>
+          <ul class="grid-col-auto display-flex flex-align-center">
+            <li>
+              <a href="https://nj.gov/governor/" rel="noopener">{banner.governor}</a>
+              •
+              <a href="https://www.nj.gov/governor/admin/ltgovernor/" rel="noopener">{banner.ltGovernor}</a>
+            </li>
+            <li class="grid-col-auto">
+              <a class="display-flex flex-align-center" href="https://nj.gov/subscribe/" rel="noopener">
+                <svg
+                  aria-hidden="true"
+                  class="usa-icon usa-icon--size-3 nj-banner__mail-icon"
+                  focusable="false"
+                  role="img"
+                >
+                  <use href={`${images}/sprite.svg#mail`}></use>
+                </svg>
+                {banner.updates}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

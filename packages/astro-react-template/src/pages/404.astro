@@ -1,0 +1,11 @@
+---
+import { NotFoundPage } from "@/components/NotFoundPage";
+import { localeFromPathname } from "@/i18n/navigation";
+import PageShell from "@/src/components/PageShell.astro";
+
+const locale = localeFromPathname(Astro.url.pathname);
+---
+
+<PageShell locale={locale} page="notfound" pathname={Astro.url.pathname}>
+  <NotFoundPage locale={locale} />
+</PageShell>

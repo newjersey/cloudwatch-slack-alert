@@ -1,0 +1,52 @@
+{
+  "skipLink": "Saltar al contenido principal",
+  "banner": {
+    "label": "Sitio web oficial del State of New Jersey",
+    "headerText": "Un sitio web oficial del State of New Jersey",
+    "headerAction": "Así es como usted puede verificarlo",
+    "dotGovHeading": "Los sitios web oficiales usan .nj.gov",
+    "dotGov": "Un sitio web <strong>.nj.gov</strong> pertenece a una organización oficial del gobierno de New Jersey.",
+    "httpsHeading": "Los sitios web seguros .gov usan HTTPS",
+    "https": "Un <strong>candado</strong> (<lockIcon></lockIcon>) o <strong>https://</strong> significa que usted se conectó de forma segura a un sitio web .gov. Comparta información sensible solo en sitios web oficiales y seguros.",
+    "lockTitle": "Candado",
+    "lockDescription": "Ícono de candado cerrado",
+    "sealAlt": "Sello del estado de New Jersey",
+    "siteLink": "Sitio oficial del State of New Jersey",
+    "governor": "Governor Mikie Sherrill",
+    "ltGovernor": "Lt. Governor Shirley U. Emehelu",
+    "updates": "Recibir actualizaciones"
+  },
+  "header": {
+    "agencyName": "New Jersey Innovation Authority"
+  },
+  "nav": {
+    "label": "Navegación principal",
+    "menu": "Menú",
+    "close": "Cerrar navegación",
+    "home": "Inicio",
+    "about": "Acerca de"
+  },
+  "language": {
+    "label": "English",
+    "ariaLabel": "Change language to English"
+  },
+  "identifier": {
+    "label": "Identificador de la agencia",
+    "logoAlt": "Logotipo del State of New Jersey",
+    "disclaimer": "Un sitio web oficial del",
+    "stateName": "State of New Jersey",
+    "navigationLabel": "Enlaces importantes",
+    "governor": "Governor Mikie Sherrill",
+    "ltGovernor": "Lt. Governor Shirley U. Emehelu",
+    "njHome": "Inicio de NJ",
+    "services": "Servicios de la A a la Z",
+    "departments": "Departamentos/Agencias",
+    "faqs": "Preguntas frecuentes",
+    "contact": "Contáctenos",
+    "privacy": "Aviso de privacidad",
+    "legal": "Declaración legal y exenciones de responsabilidad",
+    "accessibility": "Accesibilidad",
+    "opra": "Ley de Registros Públicos Abiertos (OPRA)",
+    "copyrightLabel": "Derechos de autor"
+  }
+}

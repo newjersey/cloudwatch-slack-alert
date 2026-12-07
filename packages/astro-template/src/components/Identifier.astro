@@ -1,0 +1,74 @@
+---
+import { MESSAGE_CATALOG } from "@/content/catalog";
+import type { Locale } from "@/i18n/locales";
+
+export interface Props {
+  readonly locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { identifier } = MESSAGE_CATALOG[locale].common;
+const stateHref = "https://nj.gov";
+const requiredLinks = [
+  { key: "governor", href: "https://nj.gov/governor/" },
+  { key: "ltGovernor", href: "https://www.nj.gov/governor/admin/ltgovernor/" },
+  { key: "njHome", href: stateHref },
+  { key: "services", href: "https://nj.gov/nj/gov/njgov/alphaserv.html" },
+  { key: "departments", href: "https://nj.gov/nj/gov/deptserv/" },
+  { key: "faqs", href: "https://nj.gov/faqs/" },
+  { key: "contact", href: "https://nj.gov/nj/feedback.html" },
+  { key: "privacy", href: "https://nj.gov/nj/privacy.html" },
+  { key: "legal", href: "https://nj.gov/nj/legal.html" },
+  { key: "accessibility", href: "https://nj.gov/nj/accessibility.html" },
+  { key: "opra", href: "https://nj.gov/opra/" },
+] as const;
+const links = requiredLinks
+  .map((link) => ({ ...link, label: identifier[link.key] }))
+  .filter(({ label }) => label !== "");
+---
+
+<footer class="usa-identifier">
+  <section aria-label={identifier.label} class="usa-identifier__section usa-identifier__section--masthead">
+    <div class="usa-identifier__container">
+      <div class="usa-identifier__logos">
+        <a class="usa-identifier__logo" href={stateHref}>
+          <img
+            alt={identifier.logoAlt}
+            class="usa-identifier__logo-img"
+            src="/assets/grove/dist/img/nj-logo-gray-20.png"
+          />
+        </a>
+      </div>
+      <div class="usa-identifier__identity">
+        <p class="usa-identifier__identity-disclaimer">
+          {identifier.disclaimer} <a href={stateHref}>{identifier.stateName}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+  <nav
+    aria-label={identifier.navigationLabel}
+    class="usa-identifier__section usa-identifier__section--required-links"
+  >
+    <div class="usa-identifier__container">
+      <ul class="usa-identifier__required-links-list">
+        {
+          links.map(({ href, label }) => (
+            <li class="usa-identifier__required-links-item">
+              <a class="usa-identifier__required-link usa-link" href={href}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+  <section aria-label={identifier.copyrightLabel} class="usa-identifier__section usa-identifier__section--usagov">
+    <div class="usa-identifier__container">
+      <div class="usa-identifier__usagov-description">
+        © {new Date().getFullYear()} {identifier.stateName}
+      </div>
+    </div>
+  </section>
+</footer>

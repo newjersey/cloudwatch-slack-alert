@@ -1,0 +1,30 @@
+---
+import { Identifier } from "@/components/Identifier";
+import { BannerController } from "@/controllers/BannerController";
+import { HeaderController } from "@/controllers/HeaderController";
+import i18n from "@/i18n/config";
+import type { Locale } from "@/i18n/locales";
+import BaseLayout from "@/src/layouts/BaseLayout.astro";
+
+export interface Props {
+  readonly locale: Locale;
+  readonly page: "home" | "about" | "notfound";
+  readonly pathname: string;
+}
+
+const { locale, page, pathname } = Astro.props;
+const title = i18n.t("heading", { lng: locale, ns: page });
+const skipLink = i18n.t("skipLink", { lng: locale, ns: "common" });
+---
+
+<BaseLayout locale={locale} title={title}>
+  <a class="usa-skipnav" href="#main-content">{skipLink}</a>
+  <BannerController client:load locale={locale} />
+  <HeaderController client:load locale={locale} pathname={pathname} />
+  <main class="flex-fill desktop:border-top-1px desktop:border-base-lighter" id="main-content">
+    <div class="grid-container usa-section">
+      <slot />
+    </div>
+  </main>
+  <Identifier locale={locale} />
+</BaseLayout>

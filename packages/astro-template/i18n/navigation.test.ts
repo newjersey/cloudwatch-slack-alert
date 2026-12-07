@@ -1,0 +1,24 @@
+import { describe, expect, it } from "vitest";
+import { localizePath, otherLocale } from "@/i18n/navigation";
+
+describe("localizePath", () => {
+  it("leaves paths unprefixed for the default locale", () => {
+    expect(localizePath("/", "en-US")).toBe("/");
+  });
+
+  it("prefixes paths for other locales", () => {
+    expect(localizePath("/", "es-US")).toBe("/es-US");
+  });
+
+  it("translates page slugs", () => {
+    expect(localizePath("/about", "en-US")).toBe("/about");
+    expect(localizePath("/about", "es-US")).toBe("/es-US/quienes-somos");
+  });
+});
+
+describe("otherLocale", () => {
+  it("returns the alternate locale", () => {
+    expect(otherLocale("en-US")).toBe("es-US");
+    expect(otherLocale("es-US")).toBe("en-US");
+  });
+});

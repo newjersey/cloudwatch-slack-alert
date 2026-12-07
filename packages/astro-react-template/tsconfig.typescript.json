@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "astro.config.ts",
+    "playwright.config.ts",
+    "vitest.config.ts",
+    "config/**/*.ts",
+    "i18n/**/*.ts",
+    "scripts/**/*.ts",
+    "src/**/*.ts",
+    "tests/**/*.ts",
+    "tests/**/*.tsx",
+    "components/**/*.tsx",
+    "controllers/**/*.tsx"
+  ],
+  "exclude": [".amplify-hosting", "dist", "public", "src/components/PageShell.test.ts"]
+}

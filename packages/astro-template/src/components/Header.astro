@@ -1,0 +1,77 @@
+---
+import { MESSAGE_CATALOG } from "@/content/catalog";
+import type { Locale } from "@/i18n/locales";
+import { localizePath, otherLocale } from "@/i18n/navigation";
+
+export interface Props {
+  readonly locale: Locale;
+  readonly page: "home" | "about" | "notfound";
+}
+
+const { locale, page } = Astro.props;
+const { header, language, nav } = MESSAGE_CATALOG[locale].common;
+const target = otherLocale(locale);
+const items = [
+  { key: "home", href: "/" },
+  { key: "about", href: "/about" },
+] as const;
+const currentHref = items.find((item) => item.key === page)?.href ?? "/";
+---
+
+<div class="usa-overlay"></div>
+<header class="usa-header usa-header--basic">
+  <div class="usa-nav-container">
+    <div class="usa-navbar">
+      <div class="usa-logo">
+        <em class="usa-logo__text text-no-wrap">
+          <a href={localizePath("/", locale)}>{header.agencyName}</a>
+        </em>
+      </div>
+      <button
+        aria-controls="primary-navigation"
+        aria-expanded="false"
+        class="usa-menu-btn"
+        type="button"
+      >
+        {nav.menu}
+      </button>
+    </div>
+    <nav aria-label={nav.label} class="usa-nav" id="primary-navigation">
+      <button aria-label={nav.close} class="usa-nav__close" type="button">
+        <svg aria-hidden="true" class="usa-icon" focusable="false" role="img">
+          <use href="/assets/grove/dist/img/sprite.svg#close"></use>
+        </svg>
+      </button>
+      <ul class="usa-nav__primary usa-accordion">
+        {
+          items.map(({ key, href }) => {
+            const isCurrent = page === key;
+
+            return (
+              <li class="usa-nav__primary-item">
+                <a
+                  aria-current={isCurrent ? "page" : undefined}
+                  class={isCurrent ? "usa-nav__link usa-current" : "usa-nav__link"}
+                  href={localizePath(href, locale)}
+                >
+                  <span>{nav[key]}</span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+      <div class="padding-2 desktop:padding-0 desktop:margin-left-2">
+        <a
+          aria-label={language.ariaLabel}
+          class="usa-button usa-button--outline"
+          href={localizePath(currentHref, target)}
+          hreflang={target}
+          lang={target}
+        >
+          <span lang={target}>{language.label}</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,14 @@
+---
+import { MESSAGE_CATALOG } from "@/content/catalog";
+import type { Locale } from "@/i18n/locales";
+
+export interface Props {
+  readonly locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { home } = MESSAGE_CATALOG[locale];
+---
+
+<h1>{home.heading}</h1>
+<p>{home.body}</p>

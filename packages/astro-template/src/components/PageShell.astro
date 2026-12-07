@@ -1,0 +1,28 @@
+---
+import { MESSAGE_CATALOG } from "@/content/catalog";
+import type { Locale } from "@/i18n/locales";
+import Banner from "@/src/components/Banner.astro";
+import Header from "@/src/components/Header.astro";
+import Identifier from "@/src/components/Identifier.astro";
+import BaseLayout from "@/src/layouts/BaseLayout.astro";
+
+export interface Props {
+  readonly locale: Locale;
+  readonly page: "home" | "about" | "notfound";
+}
+
+const { locale, page } = Astro.props;
+const messages = MESSAGE_CATALOG[locale];
+---
+
+<BaseLayout locale={locale} title={messages[page].heading}>
+  <a class="usa-skipnav" href="#main-content">{messages.common.skipLink}</a>
+  <Banner locale={locale} />
+  <Header locale={locale} page={page} />
+  <main class="flex-fill" id="main-content">
+    <div class="grid-container usa-section">
+      <slot />
+    </div>
+  </main>
+  <Identifier locale={locale} />
+</BaseLayout>

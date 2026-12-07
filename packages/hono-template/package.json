@@ -1,0 +1,31 @@
+{
+  "name": "@newjersey/hono-template",
+  "version": "0.1.0",
+  "description": "Hono and TypeScript API starter application",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsx scripts/build.ts",
+    "start": "node dist/server.mjs",
+    "preview": "pnpm build && pnpm start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:accessibility:install": "playwright install --with-deps chromium",
+    "test:accessibility": "playwright test"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.11",
+    "hono": "4.13.23"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.19.4",
+    "esbuild": "0.28.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

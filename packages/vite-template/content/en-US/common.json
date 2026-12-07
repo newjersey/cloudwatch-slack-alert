@@ -1,0 +1,52 @@
+{
+  "skipLink": "Skip to main content",
+  "banner": {
+    "label": "Official website of the State of New Jersey",
+    "headerText": "An official website of the State of New Jersey",
+    "headerAction": "Here’s how you know",
+    "dotGovHeading": "Official websites use .nj.gov",
+    "dotGov": "A <strong>.nj.gov</strong> website belongs to an official government organization in New Jersey.",
+    "httpsHeading": "Secure .gov websites use HTTPS",
+    "https": "A <strong>lock</strong> (<lockIcon></lockIcon>) or <strong>https://</strong> means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.",
+    "lockTitle": "Lock",
+    "lockDescription": "Locked padlock icon",
+    "sealAlt": "New Jersey State Seal",
+    "siteLink": "Official Site of the State of New Jersey",
+    "governor": "Governor Mikie Sherrill",
+    "ltGovernor": "Lt. Governor Shirley U. Emehelu",
+    "updates": "Get Updates"
+  },
+  "header": {
+    "agencyName": "New Jersey Innovation Authority"
+  },
+  "nav": {
+    "label": "Primary navigation",
+    "menu": "Menu",
+    "close": "Close navigation",
+    "home": "Home",
+    "about": "About"
+  },
+  "language": {
+    "label": "Español",
+    "ariaLabel": "Cambiar el idioma a español"
+  },
+  "identifier": {
+    "label": "Agency identifier",
+    "logoAlt": "State of New Jersey logo",
+    "disclaimer": "An official website of the",
+    "stateName": "State of New Jersey",
+    "navigationLabel": "Important links",
+    "governor": "Governor Mikie Sherrill",
+    "ltGovernor": "Lt. Governor Shirley U. Emehelu",
+    "njHome": "NJ Home",
+    "services": "Services A to Z",
+    "departments": "Departments/Agencies",
+    "faqs": "FAQs",
+    "contact": "Contact Us",
+    "privacy": "Privacy Notice",
+    "legal": "Legal Statement & Disclaimers",
+    "accessibility": "Accessibility",
+    "opra": "Open Public Records Act (OPRA)",
+    "copyrightLabel": "Copyright"
+  }
+}

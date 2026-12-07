@@ -1,0 +1,12 @@
+---
+import { MESSAGE_CATALOG } from "@/content/catalog";
+import PageShell from "@/src/components/PageShell.astro";
+
+const { notfound } = MESSAGE_CATALOG["en-US"];
+---
+
+<PageShell locale="en-US" page="notfound">
+  <h1>{notfound.heading}</h1>
+  <p class="usa-intro">{notfound.message}</p>
+  <a class="usa-button" href="/">{notfound.homeLink}</a>
+</PageShell>
