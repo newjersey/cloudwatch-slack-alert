@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@astrojs/react": "7.1.9",
-    "@newjersey/njwds": "2.12.1",
+    "@newjersey/njwds": "2.12.2",
     "@trussworks/react-uswds": "13.0.1",
     "@uswds/uswds": "3.14.0",
     "astro": "7.4.14",

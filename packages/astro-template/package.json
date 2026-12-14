@@ -20,7 +20,7 @@
     "test:accessibility": "playwright test"
   },
   "dependencies": {
-    "@newjersey/njwds": "2.12.1",
+    "@newjersey/njwds": "2.12.2",
     "astro": "7.4.14"
   },
   "devDependencies": {
