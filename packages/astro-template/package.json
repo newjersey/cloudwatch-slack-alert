@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@newjersey/njwds": "2.12.1",
-    "astro": "7.4.14"
+    "astro": "7.5.1"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
